@@ -4,7 +4,7 @@ import { Calendar, Compass } from 'lucide-react';
 
 const TimelinePage = () => {
   return (
-    <div className="pt-26 pb-12 px-4 sm:px-6 lg:pl-32 lg:pr-12 max-w-7xl mx-auto space-y-12">
+    <div className="pt-20 pb-12 px-3 sm:px-6 lg:pl-32 lg:pr-12 max-w-7xl mx-auto space-y-8 sm:space-y-12">
       
       {/* Dynamic Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">

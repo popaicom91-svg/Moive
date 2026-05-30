@@ -1,10 +1,16 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { Play, Calendar, Film, Compass, Heart, Award, Sparkles, BrainCircuit } from 'lucide-react';
 
 const Sidebar = () => {
   const { playSound, setShowAssistant } = useApp();
+  const location = useLocation();
+
+  // Hide on pages that have their own sidebar layout
+  const hiddenRoutes = ['/home', '/', '/login', '/signup'];
+  const isMoviePage = location.pathname.startsWith('/movie/');
+  if (hiddenRoutes.includes(location.pathname) || isMoviePage) return null;
 
   return (
     <div className="fixed left-6 top-28 bottom-6 z-30 hidden lg:flex flex-col justify-between w-20 glass-panel border border-white/10 rounded-2xl py-8 px-2 items-center">
@@ -17,7 +23,7 @@ const Sidebar = () => {
       {/* Center Section: Navigation Icons */}
       <div className="flex flex-col gap-6 items-center">
         <NavLink 
-          to="/" 
+          to="/home" 
           onClick={() => playSound('click')}
           onMouseEnter={() => playSound('hover')}
           className={({ isActive }) => `p-3 rounded-xl border transition-all duration-300 relative group cursor-pointer ${
