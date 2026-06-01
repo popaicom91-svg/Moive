@@ -18,7 +18,21 @@ const Profile = () => {
     showToast 
   } = useApp();
   
-  const [aiCollections, setAiCollections] = useState(null);
+  const [aiCollections, setAiCollections] = useState([
+    {
+      name: "🌌 QUANTUM ARCHIVES",
+      items: [
+        { id: 27205, title: "Inception", desc: "A mind-bending journey through nested dream layers that perfectly resonates with your cognitive exploration." },
+        { id: 157336, title: "Interstellar", desc: "A spectacular cosmic odyssey detailing space-time dilation, gravity anomalies, and human resilience." }
+      ]
+    },
+    {
+      name: "🪐 DESERT VOYAGE",
+      items: [
+        { id: 438631, title: "Dune", desc: "A sweeping sci-fi epic set on the desert planet Arrakis, loaded with deep political tension and planetary ecology." }
+      ]
+    }
+  ]);
   const [aiLoading, setAiLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -230,7 +244,7 @@ const Profile = () => {
                 >
                   <div className="aspect-[2/3] rounded-xl overflow-hidden relative border border-white/5">
                     <img 
-                      src={`https://image.tmdb.org/t/p/w185${m.poster_path}`}
+                      src={m.poster_path?.startsWith('http') ? m.poster_path : `https://image.tmdb.org/t/p/w185${m.poster_path}`}
                       alt={m.title}
                       className="w-full h-full object-cover cursor-pointer"
                       onClick={() => handleCardClick(m.id)}
@@ -276,7 +290,7 @@ const Profile = () => {
                   className="glass-card rounded-xl p-3 border border-white/5 flex gap-3 items-center cursor-pointer hover:border-rose-500/30 group"
                 >
                   <img 
-                    src={`https://image.tmdb.org/t/p/w92${m.poster_path}`}
+                    src={m.poster_path?.startsWith('http') ? m.poster_path : `https://image.tmdb.org/t/p/w92${m.poster_path}`}
                     alt={m.title}
                     className="w-10 h-14 object-cover rounded-lg border border-white/10"
                     onError={(e) => {
@@ -312,7 +326,7 @@ const Profile = () => {
               <div className="aspect-[21/9] relative">
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 z-10 transition-colors" />
                 <img 
-                  src={`https://image.tmdb.org/t/p/w300${item.backdrop_path}`}
+                  src={item.backdrop_path?.startsWith('http') ? item.backdrop_path : `https://image.tmdb.org/t/p/w300${item.backdrop_path}`}
                   alt={item.title}
                   className="w-full h-full object-cover scale-100 group-hover:scale-103 transition-transform"
                   onError={(e) => {

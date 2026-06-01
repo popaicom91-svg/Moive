@@ -56,7 +56,7 @@ const MoviePosterCard = ({ movie, onClick, onWatchlist, inWatchlist }) => (
   >
     <div className="relative aspect-[2/3] rounded-2xl overflow-hidden border border-white/5 group-hover:border-cosmic-violet/50 transition-all duration-300 shadow-lg group-hover:shadow-[0_8px_25px_rgba(109,74,255,0.25)]">
       <img
-        src={`https://image.tmdb.org/t/p/w342${movie.poster_path}`}
+        src={movie.poster_path?.startsWith('http') ? movie.poster_path : `https://image.tmdb.org/t/p/w342${movie.poster_path}`}
         alt={movie.title}
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=342&auto=format&fit=crop&q=80'; }}
@@ -143,7 +143,7 @@ const TrendingItem = ({ rank, movie, onClick }) => (
       {rank}
     </span>
     <img
-      src={`https://image.tmdb.org/t/p/w92${movie.poster_path}`}
+      src={movie.poster_path?.startsWith('http') ? movie.poster_path : `https://image.tmdb.org/t/p/w92${movie.poster_path}`}
       alt={movie.title}
       className="w-10 h-14 object-cover rounded-lg border border-white/10 flex-shrink-0"
       onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=92&auto=format&fit=crop&q=80'; }}
@@ -402,7 +402,7 @@ const Home = () => {
               >
                 {/* Backdrop */}
                 <img
-                  src={`https://image.tmdb.org/t/p/original${heroMovie.backdrop_path}`}
+                  src={heroMovie.backdrop_path?.startsWith('http') ? heroMovie.backdrop_path : `https://image.tmdb.org/t/p/original${heroMovie.backdrop_path}`}
                   alt={heroMovie.title}
                   className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[1.5s]"
                   onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=1200&auto=format&fit=crop&q=80'; }}
@@ -584,7 +584,7 @@ const Home = () => {
                       className="flex items-center gap-4 p-3 bg-white/5 border border-neon-amber/20 rounded-2xl"
                     >
                       <img
-                        src={`https://image.tmdb.org/t/p/w92${shuffleMovie.poster_path}`}
+                        src={shuffleMovie.poster_path?.startsWith('http') ? shuffleMovie.poster_path : `https://image.tmdb.org/t/p/w92${shuffleMovie.poster_path}`}
                         alt={shuffleMovie.title}
                         className="w-12 h-16 object-cover rounded-xl border border-white/10 flex-shrink-0"
                         onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=92&auto=format&fit=crop&q=80'; }}
@@ -706,7 +706,7 @@ const Home = () => {
                   <div className="aspect-[16/9] relative">
                     <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 z-10 transition-colors" />
                     <img
-                      src={`https://image.tmdb.org/t/p/w300${item.backdrop_path}`}
+                      src={item.backdrop_path?.startsWith('http') ? item.backdrop_path : `https://image.tmdb.org/t/p/w300${item.backdrop_path}`}
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=300&auto=format&fit=crop&q=80'; }}

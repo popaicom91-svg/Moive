@@ -18,17 +18,69 @@ export const AppProvider = ({ children }) => {
   // Movie lists
   const [watchlist, setWatchlist] = useState(() => {
     const saved = localStorage.getItem('ag_watchlist');
-    return saved ? JSON.parse(saved) : [];
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return parsed.map(item => {
+        if (item.id === 438631 && (!item.poster_path || !item.poster_path.startsWith('http') || item.poster_path.includes('photo-1509316975850-ff9c5deb0cd9'))) {
+          return { ...item, poster_path: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&auto=format&fit=crop&q=80' };
+        }
+        if (item.id === 157336 && (!item.poster_path || !item.poster_path.startsWith('http'))) {
+          return { ...item, poster_path: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&auto=format&fit=crop&q=80' };
+        }
+        if (item.id === 27205 && (!item.poster_path || !item.poster_path.startsWith('http'))) {
+          return { ...item, poster_path: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&auto=format&fit=crop&q=80' };
+        }
+        return item;
+      });
+    }
+    return [
+      { id: 438631, title: 'Dune', poster_path: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&auto=format&fit=crop&q=80', vote_average: 8.5, release_date: '2021' },
+      { id: 157336, title: 'Interstellar', poster_path: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&auto=format&fit=crop&q=80', vote_average: 8.6, release_date: '2014' },
+      { id: 27205, title: 'Inception', poster_path: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&auto=format&fit=crop&q=80', vote_average: 8.3, release_date: '2010' }
+    ];
   });
   const [favorites, setFavorites] = useState(() => {
     const saved = localStorage.getItem('ag_favorites');
-    return saved ? JSON.parse(saved) : [];
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return parsed.map(item => {
+        if (item.id === 438631 && (!item.poster_path || !item.poster_path.startsWith('http') || item.poster_path.includes('photo-1509316975850-ff9c5deb0cd9'))) {
+          return { ...item, poster_path: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&auto=format&fit=crop&q=80' };
+        }
+        if (item.id === 157336 && (!item.poster_path || !item.poster_path.startsWith('http'))) {
+          return { ...item, poster_path: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&auto=format&fit=crop&q=80' };
+        }
+        return item;
+      });
+    }
+    return [
+      { id: 438631, title: 'Dune', poster_path: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&auto=format&fit=crop&q=80', vote_average: 8.5 },
+      { id: 157336, title: 'Interstellar', poster_path: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=300&auto=format&fit=crop&q=80', vote_average: 8.6 }
+    ];
   });
-  const [continueWatching, setContinueWatching] = useState([
-    { id: 27205, title: 'Inception', backdrop_path: '/8Z3n5N348k1kEB4c5g569tqgQ5Z.jpg', progress: 68 },
-    { id: 157336, title: 'Interstellar', backdrop_path: '/xJHokZbljvjC5S2NVv6GUNIavhc.jpg', progress: 42 },
-    { id: 438631, title: 'Dune', backdrop_path: '/lz77l2eL88Xf9sI9fI3l7B0b78A.jpg', progress: 85 }
-  ]);
+  const [continueWatching, setContinueWatching] = useState(() => {
+    const saved = localStorage.getItem('ag_continue_watching');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return parsed.map(item => {
+        if (item.id === 27205 && (!item.backdrop_path || !item.backdrop_path.startsWith('http'))) {
+          return { ...item, backdrop_path: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500&auto=format&fit=crop&q=80' };
+        }
+        if (item.id === 157336 && (!item.backdrop_path || !item.backdrop_path.startsWith('http'))) {
+          return { ...item, backdrop_path: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&auto=format&fit=crop&q=80' };
+        }
+        if (item.id === 438631 && (!item.backdrop_path || !item.backdrop_path.startsWith('http') || item.backdrop_path.includes('photo-1509316975850-ff9c5deb0cd9'))) {
+          return { ...item, backdrop_path: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&auto=format&fit=crop&q=80' };
+        }
+        return item;
+      });
+    }
+    return [
+      { id: 27205, title: 'Inception', backdrop_path: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500&auto=format&fit=crop&q=80', progress: 68 },
+      { id: 157336, title: 'Interstellar', backdrop_path: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&auto=format&fit=crop&q=80', progress: 42 },
+      { id: 438631, title: 'Dune', backdrop_path: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?w=600&auto=format&fit=crop&q=80', progress: 85 }
+    ];
+  });
 
   // Keys & Configurations
   // Seed from .env (VITE_TMDB_API_KEY / VITE_GEMINI_API_KEY) then fall back to localStorage
@@ -86,6 +138,10 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('ag_favorites', JSON.stringify(favorites));
   }, [favorites]);
+
+  useEffect(() => {
+    localStorage.setItem('ag_continue_watching', JSON.stringify(continueWatching));
+  }, [continueWatching]);
 
   useEffect(() => {
     localStorage.setItem('ag_achievements', JSON.stringify(achievements));
@@ -196,6 +252,21 @@ export const AppProvider = ({ children }) => {
     }
   };
 
+  const addToContinueWatching = (movie, progress) => {
+    if (!movie || !movie.id) return;
+    setContinueWatching((prev) => {
+      const filtered = prev.filter((m) => m.id !== movie.id);
+      const existing = prev.find((m) => m.id === movie.id);
+      const updatedMovie = {
+        id: movie.id,
+        title: movie.title || movie.name,
+        backdrop_path: movie.backdrop_path,
+        progress: progress !== undefined ? progress : (existing ? existing.progress : Math.floor(Math.random() * 60) + 20)
+      };
+      return [updatedMovie, ...filtered].slice(0, 6);
+    });
+  };
+
   // Achievements unlocking
   const unlockAchievement = (id) => {
     setAchievements((prev) =>
@@ -289,6 +360,7 @@ export const AppProvider = ({ children }) => {
         unlockAchievement,
         toggleWatchlist,
         toggleFavorite,
+        addToContinueWatching,
         playSound
       }}
     >

@@ -22,7 +22,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const MovieDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { keys, playSound, watchlist, toggleWatchlist, favorites, toggleFavorite, showToast, unlockAchievement } = useApp();
+  const { keys, playSound, watchlist, toggleWatchlist, favorites, toggleFavorite, addToContinueWatching, showToast, unlockAchievement } = useApp();
 
   const [movie, setMovie] = useState(null);
   const [cast, setCast] = useState([]);
@@ -72,10 +72,10 @@ const MovieDetail = () => {
         // Build screenshot gallery from real TMDB backdrop stills
         const backdrops = (imagesData.backdrops || []).slice(0, 6);
         if (backdrops.length > 0) {
-          setGallery(backdrops.map(b => `https://image.tmdb.org/t/p/w780${b.file_path}`));
+          setGallery(backdrops.map(b => b.file_path?.startsWith('http') ? b.file_path : `https://image.tmdb.org/t/p/w780${b.file_path}`));
         } else if (detailsData?.backdrop_path) {
           // Fall back to the movie's main backdrop
-          setGallery([`https://image.tmdb.org/t/p/w780${detailsData.backdrop_path}`]);
+          setGallery([detailsData.backdrop_path?.startsWith('http') ? detailsData.backdrop_path : `https://image.tmdb.org/t/p/w780${detailsData.backdrop_path}`]);
         } else {
           setGallery([]);
         }
@@ -284,7 +284,7 @@ const MovieDetail = () => {
           
           <div className="flex gap-4">
             <img 
-              src={`https://image.tmdb.org/t/p/w185${movie.poster_path}`}
+              src={movie.poster_path?.startsWith('http') ? movie.poster_path : `https://image.tmdb.org/t/p/w185${movie.poster_path}`}
               alt={movie.title}
               className="w-24 h-36 object-cover rounded-xl border border-white/10 shadow-lg shadow-black"
               onError={(e) => {
